@@ -1,4 +1,4 @@
-import { Outlet } from "react-router-dom";
+import { Link, Outlet } from "react-router-dom";
 
 export default function AdminLayout() {
   return (
@@ -173,9 +173,9 @@ export default function AdminLayout() {
                 </a>
               </li>
               <li>
-                <a
-                  href="/admin/authors"
-                  className="flex items-center p-2 text-base font-medium text-gray-900 rounded-lg transition duration-75 hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-white group"
+                <Link
+                  to={"authors"}
+                  className=" flex items-center p-2 text-base font-medium text-gray-900 rounded-lg transition duration-75 hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-white group"
                 >
                   <svg
                     aria-hidden="true"
@@ -191,13 +191,14 @@ export default function AdminLayout() {
                       clipRule="evenodd"
                     ></path>
                   </svg>
+
                   <span className="ml-3">Authors</span>
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="/admin/genres"
-                  className="flex items-center p-2 text-base font-medium text-gray-900 rounded-lg transition duration-75 hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-white group"
+                <Link
+                  to={"genres"}
+                  className=" flex items-center p-2 text-base font-medium text-gray-900 rounded-lg transition duration-75 hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-white group"
                 >
                   <svg
                     aria-hidden="true"
@@ -214,15 +215,15 @@ export default function AdminLayout() {
                     ></path>
                   </svg>
                   <span className="ml-3">Genres</span>
-                </a>
+                </Link>
               </li>
             </ul>
 
             <ul className="pt-5 mt-5 space-y-2 borderT border-gray-200 dark:border-gray-700">
               <li>
-                <a
-                  href="/admin/books"
-                  className="flex items-center p-2 text-base font-medium text-gray-900 rounded-lg transition duration-75 hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-white group"
+                <Link
+                  to={"books"}
+                  className=" flex items-center p-2 text-base font-medium text-gray-900 rounded-lg transition duration-75 hover:bg-gray-100 dark:hover:bg-gray-700 dark:text-white group"
                 >
                   <svg
                     aria-hidden="true"
@@ -239,7 +240,7 @@ export default function AdminLayout() {
                     ></path>
                   </svg>
                   <span className="ml-3">Books</span>
-                </a>
+                </Link>
               </li>
               <li>
                 <a

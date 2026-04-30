@@ -9,6 +9,10 @@ import AdminTransactions from "./pages/admin/transactions";
 import AdminLayout from "./layouts/admin";
 import AdminBooks from "./pages/admin/books";
 import BookCreate from "./pages/admin/books/create";
+import AdminAuthors from "./pages/admin/authors";
+import AuthorCreate from "./pages/admin/authors/create";
+import AdminGenres from "./pages/admin/genres";
+import GenreCreate from "./pages/admin/genres/create";
 
 export default function App() {
   return (
@@ -28,7 +32,17 @@ export default function App() {
 
             <Route path="books">
               <Route index element={<AdminBooks />} />
-              <Route path="create" element={<BookCreate />} />
+              <Route path="add" element={<BookCreate />} />
+            </Route>
+
+            <Route path="authors">
+              <Route index element={<AdminAuthors />}></Route>
+              <Route path="add" element={<AuthorCreate />}></Route>
+            </Route>
+
+            <Route path="genres">
+              <Route index element={<AdminGenres />}></Route>
+              <Route path="add" element={<GenreCreate />}></Route>
             </Route>
 
             <Route path="transactions" element={<AdminTransactions />} />
