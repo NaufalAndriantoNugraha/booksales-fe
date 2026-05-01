@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getGenres } from "../../../_services/books";
+import { deleteGenre, getGenres } from "../../../_services/books";
 import { Link } from "react-router-dom";
 
 export default function AdminGenres() {
@@ -16,6 +16,17 @@ export default function AdminGenres() {
 
   const toggleDropDown = (id) => {
     setOpenDropDownId(openDropDownId === id ? null : id);
+  };
+
+  const handleDelete = async (id) => {
+    const confirmDelete = window.confirm(
+      "Are you sure want to delete this genre?",
+    );
+    if (confirmDelete) {
+      await deleteGenre(id);
+      setGenres(genres.filter((genre) => genre.id !== id));
+      setOpenDropDownId(null);
+    }
   };
 
   return (
@@ -117,22 +128,26 @@ export default function AdminGenres() {
                       </button>
                       {openDropDownId === genre.id && (
                         <div
-                          className="absolute right-0 mt-2 z-10 w-44 bg-white rounded divide-y divide-gray-100 shadow dark:bg-gray-700 dark:divide-gray-600"
+                          className="absolute right-0 z-10 w-44 bg-white rounded divide-y divide-gray-100 shadow dark:bg-gray-700 dark:divide-gray-600"
                           style={{ top: "100%", right: "0" }}
                         >
                           <ul className="py-1 text-sm text-gray-700 dark:text-gray-200">
                             <li>
-                              <a
-                                href="#"
+                              <Link
+                                to={`/admin/genres/edit/${genre.id}`}
                                 className="block py-2 px-4 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
                               >
                                 Edit
-                              </a>
+                              </Link>
                             </li>
                           </ul>
                           <div className="py-1">
                             <a
                               href="#"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                handleDelete(genre.id);
+                              }}
                               className="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
                             >
                               Delete

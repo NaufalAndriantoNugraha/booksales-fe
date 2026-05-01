@@ -1,4 +1,4 @@
-import API from "../_api";
+import { API } from "../_api";
 
 export const getBooks = async () => {
   const { data } = await API.get("/books");
@@ -12,6 +12,35 @@ export const createBook = async (data) => {
   } catch (error) {
     console.log(`Error: ${error}`);
     throw error;
+  }
+};
+
+export const showBook = async (id) => {
+  try {
+    const { data } = await API.get(`/books/${id}`);
+    return data.data;
+  } catch (e) {
+    console.log(e);
+    throw e;
+  }
+};
+
+export const updateBook = async (id, data) => {
+  try {
+    const response = await API.post(`books/${id}`, data);
+    return response.data;
+  } catch (e) {
+    console.log(e);
+    throw e;
+  }
+};
+
+export const deleteBook = async (id) => {
+  try {
+    await API.delete(`/books/${id}`);
+  } catch (e) {
+    console.log(e);
+    throw e;
   }
 };
 
@@ -42,5 +71,63 @@ export const createGenre = async (data) => {
   } catch (error) {
     console.log(`Error: ${error}`);
     throw error;
+  }
+};
+
+export const showAuthor = async (id) => {
+  try {
+    const { data } = await API.get(`/authors/${id}`);
+    return data.data;
+  } catch (e) {
+    console.log(e);
+    throw e;
+  }
+};
+
+export const updateAuthor = async (id, data) => {
+  try {
+    const response = await API.post(`/authors/${id}`, data);
+    return response.data;
+  } catch (e) {
+    console.log(e);
+    throw e;
+  }
+};
+
+export const deleteAuthor = async (id) => {
+  try {
+    await API.delete(`/authors/${id}`);
+  } catch (e) {
+    console.log(e);
+    throw e;
+  }
+};
+
+export const showGenre = async (id) => {
+  try {
+    const { data } = await API.get(`/genres/${id}`);
+    return data.data;
+  } catch (e) {
+    console.log(e);
+    throw e;
+  }
+};
+
+export const updateGenre = async (id, data) => {
+  try {
+    const response = await API.post(`/genres/${id}`, data);
+    return response.data;
+  } catch (e) {
+    console.log(e);
+    throw e;
+  }
+};
+
+export const deleteGenre = async (id) => {
+  try {
+    await API.delete(`/genres/${id}`);
+  } catch (e) {
+    console.log(e);
+    throw e;
   }
 };

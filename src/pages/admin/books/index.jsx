@@ -1,6 +1,11 @@
 import { useEffect } from "react";
 import { useState } from "react";
-import { getAuthors, getBooks, getGenres } from "../../../_services/books";
+import {
+  deleteBook,
+  getAuthors,
+  getBooks,
+  getGenres,
+} from "../../../_services/books";
 import { Link } from "react-router-dom";
 
 export default function AdminBooks() {
@@ -35,6 +40,17 @@ export default function AdminBooks() {
 
   const toggleDropDown = (id) => {
     setOpenDropDownId(openDropDownId === id ? null : id);
+  };
+
+  const handleDelete = async (id) => {
+    const confirmDelete = window.confirm(
+      "Are you sure want to delete this book?",
+    );
+
+    if (confirmDelete) {
+      await deleteBook(id);
+      setBooks(books.filter((book) => book.id !== id));
+    }
   };
 
   return (
@@ -174,17 +190,18 @@ export default function AdminBooks() {
                               aria-labelledby={`dropdown-button-${book.id}`}
                             >
                               <li>
-                                <a
-                                  href="#"
+                                <Link
+                                  to={`/admin/books/edit/${book.id}`}
                                   className="block py-2 px-4 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
                                 >
                                   Edit
-                                </a>
+                                </Link>
                               </li>
                             </ul>
                             <div className="py-1">
                               <a
                                 href="#"
+                                onClick={() => handleDelete(book.id)}
                                 className="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
                               >
                                 Delete
