@@ -1,4 +1,15 @@
 import { API } from "../_api";
+import { PUBLIC_API } from "../_api";
+
+export const getPublicBooks = async () => {
+  const { data } = await PUBLIC_API.get("/books");
+  return data;
+};
+
+export const showPublicBook = async (id) => {
+  const { data } = await PUBLIC_API.get(`/books/${id}`);
+  return data.data;
+};
 
 export const getBooks = async () => {
   const { data } = await API.get("/books");

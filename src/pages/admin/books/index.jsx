@@ -21,7 +21,7 @@ export default function AdminBooks() {
         getGenres(),
         getAuthors(),
       ]);
-      setBooks(booksData.data);
+      setBooks(booksData.data ?? []);
       setGenres(genresData.data);
       setAuthors(authorsData.data);
     };

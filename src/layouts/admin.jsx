@@ -41,8 +41,8 @@ export default function AdminLayout() {
                 </svg>
                 <span className="sr-only">Toggle sidebar</span>
               </button>
-              <a
-                href="https://flowbite.com"
+              <Link
+                to={"/admin"}
                 className="flex items-center justify-between mr-4"
               >
                 <img
@@ -51,9 +51,9 @@ export default function AdminLayout() {
                   alt="Flowbite Logo"
                 />
                 <span className="self-center text-2xl font-semibold whitespace-nowrap dark:text-white">
-                  Flowbite
+                  Digital Library
                 </span>
-              </a>
+              </Link>
             </div>
             <div className="flex items-center lg:order-2">
               <button

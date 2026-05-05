@@ -9,7 +9,7 @@ export default function AdminGenres() {
   useEffect(() => {
     const fetchData = async () => {
       const genresData = await getGenres();
-      setGenres(genresData.data);
+      setGenres(genresData.data ?? []);
     };
     fetchData();
   }, []);
@@ -110,7 +110,7 @@ export default function AdminGenres() {
                     >
                       {genre.name}
                     </th>
-                    <td className="px-4 py-3">{genre.description}</td>
+                    <td className="px-4 py-3 max-w-[300px]">{genre.description}</td>
                     <td className="px-4 py-3 flex items-center justify-end relative">
                       <button
                         onClick={() => toggleDropDown(genre.id)}

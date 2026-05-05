@@ -113,7 +113,7 @@ export default function AdminAuthors() {
                       {author.name}
                     </th>
                     <td className="px-4 py-3">{author.photo}</td>
-                    <td className="px-4 py-3">{author.bio}</td>
+                    <td className="px-4 py-3 max-w-[300px]">{author.bio}</td>
                     <td className="px-4 py-3 flex items-center justify-end relative">
                       <button
                         onClick={() => toggleDropDown(author.id)}
