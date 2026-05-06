@@ -4,9 +4,15 @@ export const API = axios.create({
   baseURL: "http://127.0.0.1:8000/api",
   headers: {
     Accept: "application/json",
-    Authorization:
-      "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2xvZ2luIiwiaWF0IjoxNzc3OTY5ODU5LCJleHAiOjE3Nzc5NzM0NTksIm5iZiI6MTc3Nzk2OTg1OSwianRpIjoiS1RESnNtUkRMRkZ1TDNLSyIsInN1YiI6IjEiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.6KUMy_Z2paA_ia4MPb6u0IAQ7N00KrKoQpfgXBV9qpU",
   },
+});
+
+API.interceptors.request.use((config) => {
+  const token = localStorage.getItem("accessToken");
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
 });
 
 export const PUBLIC_API = axios.create({
@@ -16,5 +22,5 @@ export const PUBLIC_API = axios.create({
   },
 });
 
-export const STORAGE = `http://127.0.0.1:8000/storage`;
+export const STORAGE = "http://127.0.0.1:8000/storage";
 export default API;

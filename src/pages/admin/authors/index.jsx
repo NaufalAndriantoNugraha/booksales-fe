@@ -9,7 +9,7 @@ export default function AdminAuthors() {
   useEffect(() => {
     const fetchData = async () => {
       const authorsData = await getAuthors();
-      setAuthors(authorsData.data);
+      setAuthors(authorsData.data ?? []);
     };
     fetchData();
   }, []);

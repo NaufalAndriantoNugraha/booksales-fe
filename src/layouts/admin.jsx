@@ -8,20 +8,20 @@ export default function AdminLayout() {
   const navigate = useNavigate();
   const userInfo = JSON.parse(localStorage.getItem("userInfo"));
 
-  useEffect(() => {
-    if (!token) {
-      navigate("/login");
-      return;
-    }
-    if (!userInfo) {
-      navigate("/login");
-      return;
-    }
-    if (userInfo.role !== "admin") {
-      navigate("/");
-      return;
-    }
-  }, [token, navigate]);
+  // useEffect(() => {
+  //   if (!token) {
+  //     navigate("/login");
+  //     return;
+  //   }
+  //   if (!userInfo) {
+  //     navigate("/login");
+  //     return;
+  //   }
+  //   if (userInfo.role !== "admin") {
+  //     navigate("/");
+  //     return;
+  //   }
+  // }, [token, navigate]);
 
   const handleLogout = async () => {
     if (token) {
