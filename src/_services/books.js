@@ -55,6 +55,16 @@ export const deleteBook = async (id) => {
   }
 };
 
+export const getPublicGenres = async () => {
+  const { data } = await PUBLIC_API.get("/genres");
+  return data;
+};
+
+export const getPublicAuthors = async () => {
+  const { data } = await PUBLIC_API.get("/authors");
+  return data;
+};
+
 export const getGenres = async () => {
   const { data } = await API.get("/genres");
   return data;

@@ -84,6 +84,14 @@ import ShowBook from "./pages/public/books/show";
 import AuthorEdit from "./pages/admin/authors/edit";
 import GenreEdit from "./pages/admin/genres/edit";
 import ProtectedRoute from "./components/protectedRoute";
+import PublicAuthors from "./pages/public/authors";
+import PublicGenres from "./pages/public/genres";
+import UserLayout from "./layouts/user";
+import UserDashboard from "./pages/member";
+import MemberBooks from "./pages/member/books";
+import MemberBookShow from "./pages/member/books/show";
+import MemberAuthors from "./pages/member/authors";
+import MemberGenres from "./pages/member/genres";
 
 export default function App() {
   return (
@@ -96,6 +104,8 @@ export default function App() {
             <Route index element={<Books />} />
             <Route path="show/:id" element={<ShowBook />} />
           </Route>
+          <Route path="authors" element={<PublicAuthors />} />
+          <Route path="genres" element={<PublicGenres />} />
           <Route path="login" element={<Login />} />
           <Route path="register" element={<Register />} />
         </Route>
@@ -126,6 +136,22 @@ export default function App() {
             <Route path="edit/:id" element={<GenreEdit />} />
           </Route>
           <Route path="transactions" element={<AdminTransactions />} />
+        </Route>
+
+        {/* User Dashboard — hanya customer yang bisa akses */}
+        <Route
+          path="dashboard"
+          element={
+            <ProtectedRoute role="customer">
+              <UserLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index element={<UserDashboard />} />
+          <Route path="books" element={<MemberBooks />} />
+          <Route path="books/show/:id" element={<MemberBookShow />} />
+          <Route path="authors" element={<MemberAuthors />} />
+          <Route path="genres" element={<MemberGenres />} />
         </Route>
       </Routes>
     </BrowserRouter>

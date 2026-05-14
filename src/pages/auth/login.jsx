@@ -37,7 +37,7 @@ export default function Login() {
       if (response.user.role === "admin") {
         return navigate("/admin");
       } else {
-        return navigate("/");
+        return navigate("/dashboard");
       }
     } catch (error) {
       setError(error?.response?.data?.message);
@@ -48,7 +48,12 @@ export default function Login() {
 
   useEffect(() => {
     if (token && decodedData && decodedData.success) {
-      navigate("/admin");
+      const userInfo = JSON.parse(localStorage.getItem("userInfo"));
+      if (userInfo?.role === "admin") {
+        navigate("/admin");
+      } else {
+        navigate("/dashboard");
+      }
     }
   }, [token, decodedData, navigate]);
 
@@ -76,7 +81,7 @@ export default function Login() {
                     id="email"
                     value={formData.email}
                     onChange={handleChange}
-                    className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-indigo-600 focus:border-indigo-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                    className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-black focus:border-black block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-black dark:focus:border-black"
                     placeholder="name@company.com"
                     required
                   />
@@ -95,13 +100,13 @@ export default function Login() {
                     placeholder="••••••••"
                     value={formData.password}
                     onChange={handleChange}
-                    className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-indigo-600 focus:border-indigo-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                    className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-black focus:border-black block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-black dark:focus:border-black"
                     required
                   />
                 </div>
                 <button
                   type="submit"
-                  className="w-full text-white bg-indigo-600 hover:bg-indigo-700 focus:ring-4 focus:outline-none focus:ring-indigo-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-indigo-600 dark:hover:bg-indigo-700 dark:focus:ring-indigo-800"
+                  className="w-full text-white bg-black hover:bg-gray-800 focus:ring-4 focus:outline-none focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-gray-700 dark:hover:bg-gray-600 dark:focus:ring-gray-800"
                 >
                   {loading ? "Signing In" : "Sign In"}
                 </button>
@@ -109,7 +114,7 @@ export default function Login() {
                   Don’t have an account yet?{" "}
                   <Link
                     to={"/register"}
-                    className="font-medium text-indigo-600 hover:underline dark:text-indigo-500"
+                    className="font-bold text-black hover:underline dark:text-white"
                   >
                     Sign up
                   </Link>
