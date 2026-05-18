@@ -27,7 +27,7 @@ export default function Navbar() {
             <div className="w-1/4 flex justify-start">
               <Link to={"/"} className="flex items-center">
                 <span className="self-center text-xl font-semibold whitespace-nowrap dark:text-white">
-                  Digital Library
+                  The Book Stop
                 </span>
               </Link>
             </div>

@@ -64,7 +64,7 @@ export default function AdminLayout() {
                 className="flex items-center justify-between mr-4"
               >
                 <span className="self-center text-2xl font-semibold whitespace-nowrap dark:text-white">
-                  Digital Library
+                  The Book Stop
                 </span>
               </Link>
             </div>
