@@ -11,8 +11,10 @@ export default function UserLayout() {
     navigate("/login");
   };
 
-  const activeLink = "flex items-center p-2 text-base font-medium text-white rounded-lg bg-black dark:bg-black group";
-  const inactiveLink = "flex items-center p-2 text-base font-medium text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group";
+  const activeLink =
+    "flex items-center p-2 text-base font-medium text-white rounded-lg bg-black dark:bg-black group";
+  const inactiveLink =
+    "flex items-center p-2 text-base font-medium text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group";
 
   return (
     <>
@@ -50,14 +52,6 @@ export default function UserLayout() {
                 </span>
               </Link>
             </div>
-            <div className="flex items-center lg:order-2">
-              <Link
-                to={""}
-                className="bg-gray-100 hover:bg-gray-200 focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-4 lg:px-5 py-2 lg:py-2.5 mr-2 dark:bg-gray-600 dark:hover:bg-gray-700 focus:outline-none dark:focus:ring-gray-800"
-              >
-                {userInfo?.name}
-              </Link>
-            </div>
           </div>
         </nav>
 
@@ -74,12 +68,14 @@ export default function UserLayout() {
                 <NavLink
                   to={"/dashboard"}
                   end
-                  className={({ isActive }) => isActive ? activeLink : inactiveLink}
+                  className={({ isActive }) =>
+                    isActive ? activeLink : inactiveLink
+                  }
                 >
                   {({ isActive }) => (
                     <>
                       <svg
-                        className={`w-6 h-6 transition duration-75 group-hover:text-gray-900 dark:group-hover:text-white ${isActive ? 'text-white' : 'text-gray-500 dark:text-gray-400'}`}
+                        className={`w-6 h-6 transition duration-75 group-hover:text-gray-900 dark:group-hover:text-white ${isActive ? "text-white" : "text-gray-500 dark:text-gray-400"}`}
                         aria-hidden="true"
                         xmlns="http://www.w3.org/2000/svg"
                         fill="currentColor"
@@ -95,13 +91,15 @@ export default function UserLayout() {
               <li>
                 <NavLink
                   to={"authors"}
-                  className={({ isActive }) => isActive ? activeLink : inactiveLink}
+                  className={({ isActive }) =>
+                    isActive ? activeLink : inactiveLink
+                  }
                 >
                   {({ isActive }) => (
                     <>
                       <svg
                         aria-hidden="true"
-                        className={`flex-shrink-0 w-6 h-6 transition duration-75 group-hover:text-gray-900 dark:group-hover:text-white ${isActive ? 'text-white' : 'text-gray-500 dark:text-gray-400'}`}
+                        className={`flex-shrink-0 w-6 h-6 transition duration-75 group-hover:text-gray-900 dark:group-hover:text-white ${isActive ? "text-white" : "text-gray-500 dark:text-gray-400"}`}
                         fill="currentColor"
                         viewBox="0 0 20 20"
                         xmlns="http://www.w3.org/2000/svg"
@@ -116,13 +114,15 @@ export default function UserLayout() {
               <li>
                 <NavLink
                   to={"genres"}
-                  className={({ isActive }) => isActive ? activeLink : inactiveLink}
+                  className={({ isActive }) =>
+                    isActive ? activeLink : inactiveLink
+                  }
                 >
                   {({ isActive }) => (
                     <>
                       <svg
                         aria-hidden="true"
-                        className={`flex-shrink-0 w-6 h-6 transition duration-75 group-hover:text-gray-900 dark:group-hover:text-white ${isActive ? 'text-white' : 'text-gray-500 dark:text-gray-400'}`}
+                        className={`flex-shrink-0 w-6 h-6 transition duration-75 group-hover:text-gray-900 dark:group-hover:text-white ${isActive ? "text-white" : "text-gray-500 dark:text-gray-400"}`}
                         fill="currentColor"
                         viewBox="0 0 18 18"
                         xmlns="http://www.w3.org/2000/svg"
@@ -137,13 +137,15 @@ export default function UserLayout() {
               <li>
                 <NavLink
                   to={"books"}
-                  className={({ isActive }) => isActive ? activeLink : inactiveLink}
+                  className={({ isActive }) =>
+                    isActive ? activeLink : inactiveLink
+                  }
                 >
                   {({ isActive }) => (
                     <>
                       <svg
                         aria-hidden="true"
-                        className={`flex-shrink-0 w-6 h-6 transition duration-75 group-hover:text-gray-900 dark:group-hover:text-white ${isActive ? 'text-white' : 'text-gray-500 dark:text-gray-400'}`}
+                        className={`flex-shrink-0 w-6 h-6 transition duration-75 group-hover:text-gray-900 dark:group-hover:text-white ${isActive ? "text-white" : "text-gray-500 dark:text-gray-400"}`}
                         fill="currentColor"
                         viewBox="0 0 16 20"
                         xmlns="http://www.w3.org/2000/svg"

@@ -13,8 +13,10 @@ export default function Navbar() {
     navigate("/login");
   };
 
-  const activeClassName = "block py-2 pr-4 pl-3 text-white rounded-lg bg-black lg:px-4 lg:py-2 dark:text-white transition-all duration-200";
-  const inactiveClassName = "block py-2 pr-4 pl-3 text-gray-500 rounded-lg hover:bg-gray-100 lg:px-4 lg:py-2 dark:text-gray-400 lg:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white transition-all duration-200";
+  const activeClassName =
+    "block py-2 pr-4 pl-3 text-white rounded-lg bg-black lg:px-4 lg:py-2 dark:text-white transition-all duration-200";
+  const inactiveClassName =
+    "block py-2 pr-4 pl-3 text-gray-500 rounded-lg hover:bg-gray-100 lg:px-4 lg:py-2 dark:text-gray-400 lg:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white transition-all duration-200";
 
   return (
     <>
@@ -32,11 +34,13 @@ export default function Navbar() {
 
             {/* Center: Navigation Menu */}
             <div className="hidden lg:flex flex-1 justify-center">
-              <ul className="flex flex-row space-x-8 font-medium">
+              <ul className="flex flex-row space-x-4 font-medium">
                 <li>
                   <NavLink
                     to={"/"}
-                    className={({ isActive }) => isActive ? activeClassName : inactiveClassName}
+                    className={({ isActive }) =>
+                      isActive ? activeClassName : inactiveClassName
+                    }
                   >
                     Home
                   </NavLink>
@@ -44,7 +48,9 @@ export default function Navbar() {
                 <li>
                   <NavLink
                     to={"/books"}
-                    className={({ isActive }) => isActive ? activeClassName : inactiveClassName}
+                    className={({ isActive }) =>
+                      isActive ? activeClassName : inactiveClassName
+                    }
                   >
                     Books
                   </NavLink>
@@ -52,7 +58,9 @@ export default function Navbar() {
                 <li>
                   <NavLink
                     to={"/authors"}
-                    className={({ isActive }) => isActive ? activeClassName : inactiveClassName}
+                    className={({ isActive }) =>
+                      isActive ? activeClassName : inactiveClassName
+                    }
                   >
                     Author
                   </NavLink>
@@ -60,7 +68,9 @@ export default function Navbar() {
                 <li>
                   <NavLink
                     to={"/genres"}
-                    className={({ isActive }) => isActive ? activeClassName : inactiveClassName}
+                    className={({ isActive }) =>
+                      isActive ? activeClassName : inactiveClassName
+                    }
                   >
                     Genre
                   </NavLink>
@@ -74,7 +84,7 @@ export default function Navbar() {
                 {token && userInfo ? (
                   <>
                     <Link
-                      to={userInfo.role === 'admin' ? '/admin' : '/dashboard'}
+                      to={userInfo.role === "admin" ? "/admin" : "/dashboard"}
                       className="text-gray-800 dark:text-white hover:bg-gray-50 focus:ring-4 focus:ring-gray-300 font-medium rounded-lg text-sm px-4 lg:px-5 py-2 lg:py-2.5 dark:hover:bg-gray-700 focus:outline-none dark:focus:ring-gray-800"
                     >
                       {userInfo.name}
@@ -135,7 +145,9 @@ export default function Navbar() {
               <li>
                 <NavLink
                   to={"/"}
-                  className={({ isActive }) => isActive ? activeClassName : inactiveClassName}
+                  className={({ isActive }) =>
+                    isActive ? activeClassName : inactiveClassName
+                  }
                 >
                   Home
                 </NavLink>
@@ -143,7 +155,9 @@ export default function Navbar() {
               <li>
                 <NavLink
                   to={"/books"}
-                  className={({ isActive }) => isActive ? activeClassName : inactiveClassName}
+                  className={({ isActive }) =>
+                    isActive ? activeClassName : inactiveClassName
+                  }
                 >
                   Books
                 </NavLink>
@@ -151,7 +165,9 @@ export default function Navbar() {
               <li>
                 <NavLink
                   to={"/authors"}
-                  className={({ isActive }) => isActive ? activeClassName : inactiveClassName}
+                  className={({ isActive }) =>
+                    isActive ? activeClassName : inactiveClassName
+                  }
                 >
                   Author
                 </NavLink>
@@ -159,7 +175,9 @@ export default function Navbar() {
               <li>
                 <NavLink
                   to={"/genres"}
-                  className={({ isActive }) => isActive ? activeClassName : inactiveClassName}
+                  className={({ isActive }) =>
+                    isActive ? activeClassName : inactiveClassName
+                  }
                 >
                   Genre
                 </NavLink>
